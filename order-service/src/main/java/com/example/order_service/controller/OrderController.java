@@ -3,6 +3,7 @@ package com.example.order_service.controller;
 import com.example.order_service.bean.OrderRequest;
 import com.example.order_service.bean.OrderResponse;
 import com.example.order_service.service.OrderService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<OrderResponse> createOrder(@RequestBody OrderRequest orderRequest) {
+    public ResponseEntity<OrderResponse> createOrder(@Valid @RequestBody OrderRequest orderRequest) {
         OrderResponse orderResponse = orderService.createOrder(orderRequest);
         return new ResponseEntity<>(orderResponse, HttpStatus.CREATED);
     }
@@ -39,7 +40,7 @@ public class OrderController {
 
     @PutMapping("/{id}")
     public ResponseEntity<OrderResponse> updateOrder(@PathVariable Long id,
-                                                     @RequestBody OrderRequest orderRequest) {
+                                                     @Valid @RequestBody OrderRequest orderRequest) {
         OrderResponse orderResponse = orderService.updateOrder(id, orderRequest);
         return ResponseEntity.ok(orderResponse);
     }

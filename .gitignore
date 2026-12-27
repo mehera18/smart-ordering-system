@@ -1,0 +1,16 @@
+# Gradle build output and caches
+**/build/
+**/.gradle/
+
+# IDE metadata
+.idea/
+*.iml
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and generated bundles
+**/node_modules/
+**/dist/

@@ -20,6 +20,9 @@ public class Order {
     @Column(name = "status", nullable = false)
     private OrderStatus status;
 
+    @Column(name = "event_version", nullable = false, columnDefinition = "bigint default 0")
+    private Long eventVersion = 0L;
+
     public Order() {}
 
     public Order(Long id, Long productId, Integer quantity, OrderStatus status) {
@@ -37,4 +40,6 @@ public class Order {
     public void setQuantity(Integer quantity) { this.quantity = quantity; }
     public OrderStatus getStatus() { return status; }
     public void setStatus(OrderStatus status) { this.status = status; }
+    public Long getEventVersion() { return eventVersion == null ? 0L : eventVersion; }
+    public void setEventVersion(Long eventVersion) { this.eventVersion = eventVersion; }
 }

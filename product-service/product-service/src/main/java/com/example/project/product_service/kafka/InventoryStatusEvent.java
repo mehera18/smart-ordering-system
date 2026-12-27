@@ -7,16 +7,23 @@ public class InventoryStatusEvent {
     private String status;
     private String reason;
     private Integer remainingQuantity;
+    private Long eventVersion;
 
     public InventoryStatusEvent() {
     }
 
     public InventoryStatusEvent(Long orderId, Long productId, String status, String reason, Integer remainingQuantity) {
+        this(orderId, productId, status, reason, remainingQuantity, 1L);
+    }
+
+    public InventoryStatusEvent(Long orderId, Long productId, String status, String reason,
+                                Integer remainingQuantity, Long eventVersion) {
         this.orderId = orderId;
         this.productId = productId;
         this.status = status;
         this.reason = reason;
         this.remainingQuantity = remainingQuantity;
+        this.eventVersion = eventVersion;
     }
 
     public Long getOrderId() {
@@ -57,5 +64,13 @@ public class InventoryStatusEvent {
 
     public void setRemainingQuantity(Integer remainingQuantity) {
         this.remainingQuantity = remainingQuantity;
+    }
+
+    public Long getEventVersion() {
+        return eventVersion;
+    }
+
+    public void setEventVersion(Long eventVersion) {
+        this.eventVersion = eventVersion;
     }
 }

@@ -1,7 +1,9 @@
 server:
-  port: 8082
+  port: ${PORT:8082}
 
 spring:
+  profiles:
+    default: prod
   application:
     name: api-gateway
   cloud:
@@ -14,30 +16,25 @@ spring:
               uri: lb://AUTH-SERVICE
               predicates:
                 - Path=/api/users/**
-               # strips /auth → forwards bare path to service
 
             # ── Product Service ───────────────────────────────────────────────
             - id: product-service
               uri: lb://PRODUCT-SERVICE
               predicates:
                 - Path=/api/products/**
-                 # strips /products → forwards bare path to service
 
             # ── Order Service ─────────────────────────────────────────────────
             - id: order-service
               uri: lb://ORDER-SERVICE
               predicates:
                 - Path=/api/orders/**
-                  # routes /api/orders/** requests to ORDER-SERVICE via Eureka
-              filters:
-                  - AddRequestHeader=X-Gateway-Auth, true
 
 
 # ── Eureka Client ────────────────────────────────────────────────────────────
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL}
     fetch-registry: true
     register-with-eureka: true
   instance:
@@ -46,4 +43,18 @@ eureka:
 # ── Logging ──────────────────────────────────────────────────────────────────
 logging:
   level:
-    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+cors:
+  allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:*}

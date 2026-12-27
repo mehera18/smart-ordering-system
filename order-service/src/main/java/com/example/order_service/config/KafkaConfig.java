@@ -30,4 +30,20 @@ public class KafkaConfig {
                 .replicas(1)
                 .build();
     }
+
+    @Bean
+    public NewTopic orderEventsDeadLetterTopic() {
+        return TopicBuilder.name(orderTopic + ".DLT")
+                .partitions(1)
+                .replicas(1)
+                .build();
+    }
+
+    @Bean
+    public NewTopic inventoryEventsDeadLetterTopic() {
+        return TopicBuilder.name(inventoryTopic + ".DLT")
+                .partitions(1)
+                .replicas(1)
+                .build();
+    }
 }

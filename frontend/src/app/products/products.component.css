@@ -1,0 +1,14 @@
+.available {
+  color: green;
+  font-weight: bold;
+}
+
+.out-of-stock {
+  color: red;
+  font-weight: bold;
+}
+
+.coming-soon {
+  color: orange;
+  font-weight: bold;
+}

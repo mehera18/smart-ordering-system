@@ -1,0 +1,49 @@
+
+<main>
+  <section class="hero-wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> THOUGHTFUL TECH. EVERYDAY BETTER.</p>
+      <h1 id="hero-title">Good things,<br><em>smartly chosen.</em></h1>
+      <p class="hero-description">Discover useful design, considered details, and the little upgrades that make every day feel easier.</p>
+      <a class="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↘</span></a>
+      <div class="hero-note"><span class="avatar-stack"><i>✦</i><i>●</i><i>✧</i></span><span>Loved by curious minds everywhere</span></div>
+    </div>
+    <div class="hero-art" aria-label="A selection of modern everyday essentials">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=85" alt="Minimal laptop on a warm desk" fetchpriority="high">
+      <div class="hero-product-tag"><span class="tag-sparkle">✦</span><span><strong>Made for your everyday</strong><small>Meet your new favourites</small></span><span class="tag-arrow">↗</span></div>
+      <div class="hero-stamp">SMART<br>CHOICES<br><b>✳</b></div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop-section" aria-labelledby="shop-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">THE SMARTOMS EDIT</p><h2 id="shop-title">A little something <em>better.</em></h2></div>
+      <p class="section-aside">Useful by design. Delightful by nature.</p>
+    </div>
+    <div class="shop-toolbar">
+      <div class="category-list" role="group" aria-label="Filter by category">
+        <button *ngFor="let category of categories" type="button" class="category-chip" [class.active]="selectedCategory === category" (click)="selectedCategory = category">{{ category }}</button>
+      </div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input [(ngModel)]="searchTerm" type="search" placeholder="Find your next favourite" aria-label="Search products"></label>
+    </div>
+    <p *ngIf="addedProductName" class="inline-success" role="status">✓ {{ addedProductName }} added to your bag</p>
+    <div *ngIf="isLoading" class="state-card"><span class="loading-orbit"></span><p>Finding the good stuff…</p></div>
+    <div *ngIf="errorMessage" class="state-card state-error" role="alert"><span>✦</span><p>{{ errorMessage }}</p><button type="button" class="text-button" (click)="loadProducts()">Try again</button></div>
+    <div *ngIf="!isLoading && !errorMessage && filteredProducts.length" class="product-grid">
+      <article class="product-card" *ngFor="let product of filteredProducts; let i = index">
+        <a class="product-visual" [routerLink]="['/products', product.id]" [attr.aria-label]="'View ' + product.name">
+          <span *ngIf="product.badge" class="product-badge">{{ product.badge }}</span>
+          <img [src]="product.imageUrl" [alt]="product.name" [style.background]="product.imageColor || '#e9e6df'" loading="lazy">
+          <span class="quick-view">Quick look <b>↗</b></span>
+        </a>
+        <div class="product-meta"><span>{{ product.category }}</span><span class="rating">★ {{ product.rating | number:'1.1-1' }} <small>({{ product.reviewCount }})</small></span></div>
+        <button class="product-title" type="button" (click)="openProduct(product)">{{ product.name }}</button>
+        <div class="product-bottom"><strong>{{ product.price | currency:'INR':'symbol':'1.0-0' }}</strong><button type="button" class="add-button" [disabled]="product.quantity < 1" (click)="addToCart(product, $event)" [attr.aria-label]="'Add ' + product.name + ' to bag'">+</button></div>
+      </article>
+    </div>
+    <div *ngIf="!isLoading && !errorMessage && !filteredProducts.length" class="state-card"><span>⌕</span><p>No finds for that search. Try another word or category.</p></div>
+    <div class="catalogue-footnote"><span>✳</span> Small upgrades. Big everyday energy.</div>
+  </section>
+
+  <section class="promise-strip" id="about"><div><span>01</span><strong>Thoughtful picks</strong><small>Curated for everyday life</small></div><div><span>02</span><strong>Easy demo checkout</strong><small>No payment details needed</small></div><div><span>03</span><strong>Smart help, built in</strong><small>Meet our demo shopping assistant</small></div></section>
+</main>

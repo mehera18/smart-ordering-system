@@ -1,8 +1,16 @@
 package com.example.order_service.bean;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class OrderRequest {
 
+    @NotNull
+    @Positive
     private Long productId;
+
+    @NotNull
+    @Positive
     private Integer quantity;
 
     public OrderRequest() {

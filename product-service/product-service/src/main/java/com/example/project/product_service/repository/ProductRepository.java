@@ -17,4 +17,8 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long> {
             """)
     int decrementStockIfAvailable(@Param("productId") Long productId,
                                   @Param("orderedQuantity") Integer orderedQuantity);
+
+    @Modifying
+    @Query("UPDATE ProductEntity p SET p.quantity = p.quantity + :quantity WHERE p.id = :productId")
+    int incrementStock(@Param("productId") Long productId, @Param("quantity") Integer quantity);
 }

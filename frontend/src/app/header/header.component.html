@@ -1,0 +1,9 @@
+<div class="announcement-bar"><span>✳</span> GOOD DESIGN FOR YOUR EVERYDAY <span class="announcement-divider">·</span> ALWAYS A LITTLE MORE THOUGHTFUL</div>
+<header class="site-header">
+  <a routerLink="/products" class="wordmark" aria-label="SmartOMS home"><span class="brand-mark">✳</span> smartoms<span class="wordmark-period">.</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a routerLink="/products" fragment="shop" routerLinkActive="nav-active">The edit</a>
+    <a routerLink="/products" fragment="about">Our promise</a>
+  </nav>
+  <a routerLink="/cart" class="header-bag"><span>Bag</span><span class="bag-count">{{ itemCount$ | async }}</span><span aria-hidden="true">↗</span></a>
+</header>

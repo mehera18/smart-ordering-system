@@ -7,6 +7,7 @@ public class InventoryStatusEvent {
     private String status;       // "CONFIRMED" or "REJECTED"
     private String reason;       // nullable
     private Integer remainingQuantity; // nullable
+    private Long eventVersion;
 
     public InventoryStatusEvent() {}
 
@@ -20,6 +21,8 @@ public class InventoryStatusEvent {
     public void setReason(String reason) { this.reason = reason; }
     public Integer getRemainingQuantity() { return remainingQuantity; }
     public void setRemainingQuantity(Integer remainingQuantity) { this.remainingQuantity = remainingQuantity; }
+    public Long getEventVersion() { return eventVersion; }
+    public void setEventVersion(Long eventVersion) { this.eventVersion = eventVersion; }
 
     @Override
     public String toString() {
